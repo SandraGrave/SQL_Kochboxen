@@ -1,0 +1,180 @@
+DROP DATABASE IF EXISTS krautundrueben;
+CREATE DATABASE krautundrueben;
+USE krautundrueben;
+
+
+/*----------------------------------- Kunde ----------------------------------------------*/
+
+CREATE TABLE Kunde (
+   KundeID              INT AUTO_INCREMENT,
+   NACHNAME             VARCHAR(50),
+   VORNAME              VARCHAR(50),
+   GEBURTSDATUM	        DATE,
+   STRASSE              VARCHAR(50),
+   HAUSNR               VARCHAR(6),			
+   PLZ                  VARCHAR(5),
+   ORT                  VARCHAR(50),
+   TELEFON              VARCHAR(25),
+   EMAIL                VARCHAR(50),
+   PRIMARY KEY (KundeID)
+)AUTO_INCREMENT=2001;
+
+
+/*---------------------------------- Allergene --------------------------------------------*/
+
+CREATE TABLE Allergene (
+    AllergenID          int not null auto_increment,
+    ALLERGENNAME        Varchar(50),
+    primary key (ALLERGENID)
+);
+
+
+/*----------------------------------- Rezept -----------------------------------------------*/
+
+CREATE TABLE REZEPT(
+    REZEPTID            INT AUTO_INCREMENT,
+    GERICHTNAME         VARCHAR(50),
+    PREIS               DECIMAL (10,2),
+    PRIMARY KEY (REZEPTID)
+)AUTO_INCREMENT=5001;
+
+
+/*----------------------------- Ernaehrungskategorie ---------------------------------------*/
+
+CREATE TABLE Ernaehrungskategorie (
+        KategorieID     INT AUTO_INCREMENT,
+        Kategorie       VARCHAR (50),
+        primary key (KategorieID)
+)AUTO_INCREMENT=200;
+
+
+/*--------------------------------- Lieferant ----------------------------------------------*/
+
+CREATE TABLE LIEFERANT (
+    LIEFERANTID         INT AUTO_INCREMENT,
+    LIEFERANTENNAME     VARCHAR(50),
+    STRASSE             VARCHAR(50),
+    HAUSNR              VARCHAR(6),
+    PLZ                 VARCHAR(5),
+    ORT                 VARCHAR(50),
+    TELEFON             VARCHAR(25),
+    EMAIL               VARCHAR(50),
+    PRIMARY KEY (LIEFERANTID)
+)AUTO_INCREMENT=101;
+
+
+/*--------------------------------- Mengeneinheit -------------------------------------------*/
+
+CREATE TABLE MENGENEINHEIT (
+    EINHEITID           INTEGER AUTO_INCREMENT,
+    EINHEITNAME         VARCHAR(50),
+    PRIMARY KEY (EINHEITID)
+) AUTO_INCREMENT=50;
+
+
+/*------------------------------------ Zutat ------------------------------------------------*/
+
+CREATE TABLE ZUTAT(
+    ZUTATID             INT AUTO_INCREMENT,
+    ZUTATNAME           VARCHAR(50),
+    EINHEITID           INTEGER,
+    EINKAUFSPREIS       DECIMAL(10,2),
+    BESTAND             INTEGER,
+    LIEFERANTID         INTEGER,
+    KALORIEN            INTEGER,
+    KOHLENHYDRATE       DECIMAL (10,2),
+    FETT_PRO_EINHEIT    DECIMAL (10,2),
+    PROTEIN             DECIMAL (10,2),
+    VERKAUFSPREIS       DECIMAL(10,2),
+    PRIMARY KEY (ZUTATID)
+) AUTO_INCREMENT=1000;
+
+ALTER TABLE Zutat ADD FOREIGN KEY (EinheitID) REFERENCES mengeneinheit (EinheitID);
+ALTER TABLE Zutat ADD FOREIGN KEY (LieferantID) REFERENCES Lieferant (LieferantID) ON DELETE CASCADE;
+
+
+
+/*---------------------------------- BESTELLUNG ---------------------------------------------*/
+
+CREATE TABLE BESTELLUNG (
+    BestellungID        INTEGER NOT NULL AUTO_INCREMENT,
+    KundeID             INTEGER,
+    BESTELLDATUM        DATE,
+    RECHNUNGSBETRAG     DECIMAL(10,2),
+    PRIMARY KEY (BestellungID)
+);
+
+ALTER TABLE Bestellung ADD FOREIGN KEY (KundeID) REFERENCES Kunde (KundeID);
+
+
+
+/*----------------------- Zwischentabellen bei M:N-Beziehungen -------------------------------*/
+
+/*-------------------------------- ZT_REZEPT_ZUTAT -------------------------------------------*/
+
+CREATE TABLE ZT_REZEPT_ZUTAT(
+     REZEPTID           INTEGER NOT NULL,
+     ZUTATID            INTEGER NOT NULL,
+     MENGE              INTEGER NOT NULL
+);
+
+ALTER TABLE ZT_REZEPT_ZUTAT ADD FOREIGN KEY (REZEPTID) REFERENCES REZEPT (REZEPTID) ON DELETE CASCADE;
+ALTER TABLE ZT_REZEPT_ZUTAT ADD FOREIGN KEY (ZUTATID) REFERENCES ZUTAT (ZUTATID) ON DELETE CASCADE;
+
+
+/*------------------------- ZT_REZEPT_ERNAEHRUNGSKATEGORIE -----------------------------------*/
+
+CREATE TABLE ZT_REZEPT_ERNAEHRUNGSKATEGORIE  (
+     RezeptID           INTEGER,
+     KategorieID        INTEGER
+);
+
+ALTER TABLE ZT_REZEPT_ERNAEHRUNGSKATEGORIE ADD FOREIGN KEY (RezeptID) REFERENCES Rezept (RezeptID) ON DELETE CASCADE;
+ALTER TABLE ZT_REZEPT_ERNAEHRUNGSKATEGORIE ADD FOREIGN KEY (KategorieID) REFERENCES Ernaehrungskategorie (KategorieID) ON DELETE CASCADE;
+
+
+/*----------------------------- ZT_Allergen_Zutat --------------------------------------------*/
+
+CREATE TABLE ZT_Allergen_Zutat (
+     ZutatID            INTEGER,
+     AllergenID         INTEGER
+);
+
+ALTER TABLE ZT_Allergen_Zutat ADD FOREIGN KEY (ZutatID) REFERENCES Zutat (ZutatID) ON DELETE CASCADE;
+ALTER TABLE ZT_Allergen_Zutat ADD FOREIGN KEY (AllergenID) REFERENCES Allergene (AllergenID) ON DELETE CASCADE;
+
+
+/*----------------------------- ZT_Zutat_Lieferant  ---------------------------------------*/
+
+CREATE TABLE ZT_Zutat_Lieferant (
+     ZutatID            INTEGER,
+     LieferantID        INTEGER,
+     Bestellmenge       INTEGER 
+);
+
+ALTER TABLE ZT_Zutat_Lieferant ADD FOREIGN KEY (ZutatID) REFERENCES Zutat (ZutatID) ON DELETE CASCADE;
+ALTER TABLE ZT_Zutat_Lieferant ADD FOREIGN KEY (LieferantID) REFERENCES Lieferant (LieferantID) ON DELETE CASCADE;
+
+
+/*----------------------------- ZT_Bestellung_Rezept  ---------------------------------------*/
+
+CREATE TABLE ZT_Bestellung_Rezept (
+     BestellungID       INTEGER,
+     RezeptID           INTEGER,
+     Menge              INTEGER 
+);
+
+ALTER TABLE ZT_Bestellung_Rezept ADD FOREIGN KEY (BestellungID) REFERENCES Bestellung (BestellungID) ON DELETE CASCADE;
+ALTER TABLE ZT_Bestellung_Rezept ADD FOREIGN KEY (RezeptID) REFERENCES Rezept (RezeptID) ON DELETE CASCADE;
+
+
+/*----------------------------- ZT_Bestellung_Zutat  ---------------------------------------*/
+
+CREATE TABLE ZT_Bestellung_Zutat (
+      BestellungID      INTEGER,
+      ZutatID           INTEGER,
+      Menge             INTEGER 
+);
+
+ALTER TABLE ZT_Bestellung_Zutat ADD FOREIGN KEY (BestellungID) REFERENCES Bestellung (BestellungID) ON DELETE CASCADE;
+ALTER TABLE ZT_Bestellung_Zutat  ADD FOREIGN KEY (ZutatID) REFERENCES Zutat (ZutatID) ON DELETE CASCADE;

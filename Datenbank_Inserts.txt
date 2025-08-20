@@ -1,0 +1,416 @@
+/*----------------------------------------------------- Kunde ----------------------------------------------------------------------*/
+
+INSERT INTO Kunde (NACHNAME, VORNAME, GEBURTSDATUM, STRASSE, HAUSNR, PLZ, ORT, TELEFON, EMAIL)
+VALUES ('Wellensteyn','Kira','1990-05-05','Eppendorfer Landstrasse', '104', '20249','Hamburg','040/443322','k.wellensteyn@yahoo.de');
+
+INSERT INTO Kunde (NACHNAME, VORNAME, GEBURTSDATUM, STRASSE, HAUSNR, PLZ, ORT, TELEFON, EMAIL)
+VALUES ('Foede','Dorothea','2000-03-24','Ohmstraße', '23', '22765','Hamburg','040/543822','d.foede@web.de');
+
+INSERT INTO Kunde (NACHNAME, VORNAME, GEBURTSDATUM, STRASSE, HAUSNR, PLZ, ORT, TELEFON, EMAIL)
+VALUES ('Leberer','Sigrid','1989-09-21','Bilser Berg', '6', '20459','Hamburg','0175/1234588','sigrid@leberer.de');
+
+INSERT INTO Kunde (NACHNAME, VORNAME, GEBURTSDATUM, STRASSE, HAUSNR, PLZ, ORT, TELEFON, EMAIL)
+VALUES ('Soerensen','Hanna','1974-04-03','Alter Teichweg', '95', '22049','Hamburg','040/634578','h.soerensen@yahoo.de');
+
+INSERT INTO Kunde (NACHNAME, VORNAME, GEBURTSDATUM, STRASSE, HAUSNR, PLZ, ORT, TELEFON, EMAIL)
+VALUES ('Schnitter','Marten','1964-04-17','Stübels', '10', '22835','Barsbüttel','0176/447587','schni_mart@gmail.com');
+
+INSERT INTO Kunde (NACHNAME, VORNAME, GEBURTSDATUM, STRASSE, HAUSNR, PLZ, ORT, TELEFON, EMAIL)
+VALUES ('Maurer','Belinda','1978-09-09','Grotelertwiete', '4a', '21075','Hamburg','040/332189','belinda1978@yahoo.de');
+
+INSERT INTO Kunde (NACHNAME, VORNAME, GEBURTSDATUM, STRASSE, HAUSNR, PLZ, ORT, TELEFON, EMAIL)
+VALUES ('Gessert','Armin','1978-01-29','Küstersweg', '3', '21079','Hamburg','040/67890','armin@gessert.de');
+
+INSERT INTO Kunde (NACHNAME, VORNAME, GEBURTSDATUM, STRASSE, HAUSNR, PLZ, ORT, TELEFON, EMAIL)
+VALUES ('Haessig','Jean-Marc','1982-08-30','Neugrabener Bahnhofstraße', '30', '21149','Hamburg','0178-67013390','jm@haessig.de');
+
+INSERT INTO Kunde (NACHNAME, VORNAME, GEBURTSDATUM, STRASSE, HAUSNR, PLZ, ORT, TELEFON, EMAIL)
+VALUES ('Urocki','Eric','1999-12-04','Elbchaussee', '228', '22605','Hamburg','0152-96701390','urocki@outlook.de');
+
+
+/*------------------------------------------------------ Allergene ---------------------------------------------------------------*/
+
+insert into Allergene (ALLERGENNAME) values ('Glutenhaltiges Getreide');
+insert into Allergene (ALLERGENNAME) values ('Krebstiere');
+insert into Allergene (ALLERGENNAME) values ('Eier');
+insert into Allergene (ALLERGENNAME) values ('Fisch');
+insert into Allergene (ALLERGENNAME) values ('Erdnüsse');
+insert into Allergene (ALLERGENNAME) values ('Soja');
+insert into Allergene (ALLERGENNAME) values ('Milch');
+insert into Allergene (ALLERGENNAME) values ('Schalenfrüchte');
+insert into Allergene (ALLERGENNAME) values ('Sellerie');
+insert into Allergene (ALLERGENNAME) values ('Senf');
+insert into Allergene (ALLERGENNAME) values ('Sesamsamen');
+insert into Allergene (ALLERGENNAME) values ('Schwefeldioxid und Sulfite');
+insert into Allergene (ALLERGENNAME) values ('Lupine');
+insert into Allergene (ALLERGENNAME) values ('Weichtiere');
+insert into Allergene (ALLERGENNAME) values ('Fruktane');
+insert into Allergene (ALLERGENNAME) values ('Histamin');
+
+
+/*--------------------------------------------------------- Rezept ----------------------------------------------------------------*/
+
+INSERT INTO REZEPT (GERICHTNAME, PREIS) VALUES ('Süßkartoffel-Auflauf', 8.0);
+INSERT INTO REZEPT (GERICHTNAME, PREIS) VALUES ('Kichererbsen-Eintopf', 10.5);
+INSERT INTO REZEPT (GERICHTNAME, PREIS) VALUES ('Apfelkuchen', 9.0);
+INSERT INTO REZEPT (GERICHTNAME, PREIS) VALUES ('Kürbis-Suppe', 10.5);
+INSERT INTO REZEPT (GERICHTNAME, PREIS) VALUES ('Milchreis mit Apfelmus', 7.0);
+
+
+/*--------------------------------------------------- Ernaehrungskategorie --------------------------------------------------------*/
+
+Insert into Ernaehrungskategorie (Kategorie) VALUES ('Vegan');
+Insert into Ernaehrungskategorie (Kategorie) VALUES ('Vegetarisch');
+Insert into Ernaehrungskategorie (Kategorie) VALUES ('Frutarisch');
+Insert into Ernaehrungskategorie (Kategorie) VALUES ('ohne Gentechnik');
+Insert into Ernaehrungskategorie (Kategorie) values ('Laktosefrei');
+Insert into Ernaehrungskategorie (Kategorie) values ('Glutenfrei');
+Insert into Ernaehrungskategorie (Kategorie) values ('Low Carb');
+
+
+/*-------------------------------------------------------- Lieferant --------------------------------------------------------------*/
+
+INSERT INTO LIEFERANT (LIEFERANTENNAME, STRASSE, HAUSNR, PLZ, ORT, TELEFON, EMAIL)
+VALUES('Bio-Hof Müller', 'Dorfstraße', '74', '24354', 'Weseby', '04354-9080', 'mueller@biohof.de');
+
+INSERT INTO LIEFERANT (LIEFERANTENNAME, STRASSE, HAUSNR, PLZ, ORT, TELEFON, EMAIL)
+VALUES ('Obst-Hof Altes Land', 'Westerjork 74', '76', '21635', 'Jork', '04162-4523', 'info@biohof-altesland.de');
+
+INSERT INTO LIEFERANT (LIEFERANTENNAME, STRASSE, HAUSNR, PLZ, ORT, TELEFON, EMAIL)
+VALUES ('Molkerei Henning', 'Molkereiwegkundekunde', '13','19217', 'Dechow', '038873-8976', 'info@molkerei-henning.de');
+
+
+/*------------------------------------------------------- Mengeneinheit -----------------------------------------------------------*/
+
+INSERT INTO Mengeneinheit (EinheitName) VALUES ('kg');
+INSERT INTO Mengeneinheit (EinheitName) VALUES ('g');
+INSERT INTO Mengeneinheit (EinheitName) VALUES ('liter');
+INSERT INTO Mengeneinheit (EinheitName) VALUES ('Stück');
+INSERT INTO Mengeneinheit (EinheitName) VALUES ('Dose');
+INSERT INTO Mengeneinheit (EinheitName) VALUES ('Bund');
+INSERT INTO Mengeneinheit (EinheitName) VALUES ('Packung');
+INSERT INTO Mengeneinheit (EinheitName) VALUES ('Paar');
+INSERT INTO Mengeneinheit (EinheitName) VALUES ('ml');
+
+
+/*----------------------------------------------------------- Zutat ---------------------------------------------------------------*/
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Zucchini', 53, 0.89, 100, 101, 19, 2, 0.40, 1.6, 1.30);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Zwiebel', 53, 0.15, 50, 101, 28, 4.9, 0.10, 1.20, 0.70);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Tomate', 53, 0.45, 70, 101, 18, 2.6, 0.20, 1, 0.90);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Schalotte', 53, 0.20, 500, 101, 25, 3.3, 0.10, 1.5, 0.70);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Karotte', 53, 0.30, 500, 101, 41, 10, 0.20, 0.9, 0.70);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Kartoffel', 53, 0.15, 200, 101, 71, 14.6, 0.10, 2, 0.60);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Rucola', 55, 0.90, 10, 101, 27, 2.1, 0.70, 2.6, 1.20);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Lauch', 53, 1.20, 35, 101, 29, 3.3, 0.30, 2.1, 1.60);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Knoblauch', 53, 0.25, 250, 101, 141, 28.4, 0.12, 6.1, 0.80);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Basilikum', 55, 1.30, 10, 101, 41, 5.1, 0.60, 3.1, 2.00);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS) 
+VALUES ('Süßkartoffel', 50, 2.00, 200, 101, 86, 20, 0.10, 1.6, 3.50);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS) 
+VALUES ('Schnittlauch', 55, 0.90, 10, 101, 28, 1, 0.70, 3, 1.20);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Apfel', 53, 1.20, 750, 102, 54, 14.4, 0.20, 0.3, 3.00);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Vollmilch. 3.5%', 52, 1.50, 50, 103, 65, 4.7, 3.50, 3.4, 2.50);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Mozzarella', 56, 1.50, 20, 103, 241, 1, 17.00, 18.1, 3.50);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Butter', 51, 1.00, 50, 103, 741, 0.6, 81.00, 0.7, 2.60);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Ei', 53, 0.40, 300, 101, 137, 1.5, 11.00, 11.9, 0.70);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Wiener Würstchen', 57, 1.80, 40, 101, 331, 1.2, 25.00, 9.9, 2.50);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Tofu-Würstchen', 53, 1.80, 20, 101, 252, 7, 4.80, 17, 4.50);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Couscous', 56, 1.90, 15, 102, 351, 67, 2.00, 12, 3.20);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Gemüsebrühe', 56, 0.20, 4000, 101, 1, 0.5, 5.00, 0.5, 0.60);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Kichererbsen', 54, 1.00, 400, 101, 150, 21.2, 24.00, 9, 1.5);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Ingwer', 53, 0.80, 33, 101, 15, 2.50, 0.80, 2, 1.20);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Brokkoli', 53, 1.00, 54, 101, 34, 2.50, 0.40, 0.8, 1.60);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Tomatenmark', 51, 0.70, 78, 101, 82, 0.80, 0.50, 0.4, 1.00);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Mehl', 51, 1.00, 146, 101, 364, 20.00, 1.00, 0.2, 2.5);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Zucker', 51, 1.00, 253, 101, 387, 100.00, 1.00, 0.5, 1.50);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Kokosmilch', 58, 2.00, 78, 103, 150, 2.90, 14.00, 1.4, 3.00);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Käse', 51, 4.00, 66, 103, 402, 1.30, 60.00, 60, 7.00);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Rinderhack', 50, 9.00, 30, 101, 332, 1.00, 30.00, 350, 17.00);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Reis', 51, 1.70, 110, 101, 40, 6.00, 0.40, 2.9, 3.30);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Milchreis', 51, 1.40, 110, 103, 40, 6.00, 0.40, 2.9, 3.30);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Paprika', 53, 0.70, 120, 101, 40, 9.00, 0.20, 0.5, 1.20);
+
+INSERT INTO ZUTAT (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Kürbis', 53, 2.00, 60, 101, 26, 7.00, 2.00, 1.2, 3.50);
+
+INSERT INTO zutat (ZUTATNAME, EINHEITID, EINKAUFSPREIS, BESTAND, LIEFERANTID, KALORIEN, KOHLENHYDRATE, FETT_PRO_EINHEIT, PROTEIN, VERKAUFSPREIS)
+VALUES ('Koriander', 55, 0.70, 20, 101, 10, 0.40, 1.2, 0.30, 1.50);
+
+
+/*----------------------------------------------------------- Bestellung -------------------------------------------------------------*/
+
+INSERT INTO BESTELLUNG (KundeID, BESTELLDATUM, RECHNUNGSBETRAG) VALUES (2001,'2020-07-01', 22.30);
+INSERT INTO BESTELLUNG (KundeID, BESTELLDATUM, RECHNUNGSBETRAG) VALUES (2002,'2020-07-08', 6.10);
+INSERT INTO BESTELLUNG (KundeID, BESTELLDATUM, RECHNUNGSBETRAG) VALUES (2003,'2020-08-01', 35.0);
+INSERT INTO BESTELLUNG (KundeID, BESTELLDATUM, RECHNUNGSBETRAG) VALUES (2004, '2021-12-12', 15.60);
+INSERT INTO BESTELLUNG (KundeID, BESTELLDATUM, RECHNUNGSBETRAG) VALUES (2005, '2021-07-05', 20.0);
+INSERT INTO BESTELLUNG (KundeID, BESTELLDATUM, RECHNUNGSBETRAG) VALUES (2006, '2022-02-19', 10.5);
+INSERT INTO BESTELLUNG (KundeID, BESTELLDATUM, RECHNUNGSBETRAG) VALUES (2007, '2022-04-01', 16.0);
+INSERT INTO BESTELLUNG (KundeID, BESTELLDATUM, RECHNUNGSBETRAG) VALUES (2008, '2022-09-06', 22.70);
+INSERT INTO BESTELLUNG (KundeID, BESTELLDATUM, RECHNUNGSBETRAG) VALUES (2009, '2022-11-29', 34.30);
+INSERT INTO BESTELLUNG (KundeID, BESTELLDATUM, RECHNUNGSBETRAG) VALUES (2001, '2022-12-03', 10.5);
+
+
+/*------------------------------------------- Zwischentabellen bei M:N-Beziehungen ----------------------------------------------------*/
+
+
+/*-------------------------------------------------- ZT_REZEPT_ZUTAT ------------------------------------------------------------------*/
+
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5001, 1010, 10);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5001, 1001, 2);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5001, 1002, 10);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5001, 1004, 2);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5001, 1008, 1);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5001, 1013, 1);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5001, 1024, 20);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5001, 1016, 4);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5001, 1026, 30);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5001, 1028, 250);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5001, 1029, 1);
+
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5002, 1021, 800);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5002, 1002, 6);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5002, 1008, 1);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5002, 1018, 500);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5002, 1001, 3);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5002, 1004, 2);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5002, 1030, 500);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5002, 1027, 1);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5002, 1034, 1);
+
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5003, 1015, 500);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5003, 1016, 5);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5003, 1025, 1);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5003, 1026, 500);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5003, 1012, 7);
+
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5004, 1033, 2);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5004, 1004, 5);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5004, 1001, 2);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5004, 1022, 1);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5004, 1015, 50);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5004, 1020, 1);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5004, 1027, 1);
+
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5005, 1031, 1);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5005, 1013, 1);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5005, 1012, 500);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5005, 1015, 1);
+INSERT INTO ZT_REZEPT_ZUTAT (REZEPTID, ZUTATID, MENGE) VALUES (5005, 1026, 500);
+
+
+/*---------------------------------------- ZT_REZEPT_ERNAEHRUNGSKATEGORIE ------------------------------------------------------------*/
+
+INSERT INTO ZT_Rezept_ernaehrungskategorie (RezeptID, KategorieID) Values (5001, 203);
+INSERT INTO ZT_Rezept_ernaehrungskategorie (RezeptID, KategorieID) Values (5001, 205);
+INSERT INTO ZT_Rezept_ernaehrungskategorie (RezeptID, KategorieID) Values (5001, 206);
+
+INSERT INTO ZT_Rezept_ernaehrungskategorie (RezeptID, KategorieID) Values (5002, 201);
+INSERT INTO ZT_Rezept_ernaehrungskategorie (RezeptID, KategorieID) Values (5002, 203);
+INSERT INTO ZT_Rezept_ernaehrungskategorie (RezeptID, KategorieID) Values (5002, 205);
+INSERT INTO ZT_Rezept_ernaehrungskategorie (RezeptID, KategorieID) Values (5002, 206);
+
+INSERT INTO ZT_Rezept_ernaehrungskategorie (RezeptID, KategorieID) Values (5003, 201);
+INSERT INTO ZT_Rezept_ernaehrungskategorie (RezeptID, KategorieID) Values (5003, 202);
+INSERT INTO ZT_Rezept_ernaehrungskategorie (RezeptID, KategorieID) Values (5003, 203);
+
+INSERT INTO ZT_Rezept_ernaehrungskategorie (RezeptID, KategorieID) Values (5004, 201);
+INSERT INTO ZT_Rezept_ernaehrungskategorie (RezeptID, KategorieID) Values (5004, 203);
+INSERT INTO ZT_Rezept_ernaehrungskategorie (RezeptID, KategorieID) Values (5004, 205);
+INSERT INTO ZT_Rezept_ernaehrungskategorie (RezeptID, KategorieID) Values (5004, 206);
+
+INSERT INTO ZT_Rezept_ernaehrungskategorie (RezeptID, KategorieID) Values (5005, 201);
+INSERT INTO ZT_Rezept_ernaehrungskategorie (RezeptID, KategorieID) Values (5005, 203);
+INSERT INTO ZT_Rezept_ernaehrungskategorie (RezeptID, KategorieID) Values (5005, 206);
+
+
+/*-------------------------------------------------- ZT_Allergen_Zutat  -------------------------------------------------------------*/
+
+-- Schwefeldioxid und Sulfite = Trockenobst, Krebstiere, Kartoffeltrockenerzeugnisse, kandierte Früchte, Stärke
+-- Süßlupine = Mehl, Aufstriche, Nudeln, Protein-Pulver, Kaffee-, Milch- und Fleischersatz
+-- Fruktane = Zwiebeln, Knoblauch, Lauch, Pistazien, Brokkoli, Artischocken, Weizen, Chicorée, Rosenkohl
+-- Histamin = Tomaten, Bier
+-- Sellerie = Suppen und Bouillon, Saucen und Salatdressings, Gewürze
+-- Soja = Tofu
+
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1000, 9);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1001, 15);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1002, 16);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1003, 15);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1004, 15);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1005, 12);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1006, 15);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1007, 9);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1007, 15);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1008, 15);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1009, 9);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1010, 12);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1011, 9);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1012, 12);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1013, 7);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1014, 7);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1015, 7);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1015, 7);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1016, 3);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1017, 13);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1018, 6);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1018, 13);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1019, 1);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1019, 15);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1020, 9);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1021, 6);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1022, 9);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1023, 15);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1024, 16);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1024, 12);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1025, 15);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1025, 13);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1025, 1);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1026, 7);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1026, 15);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1027, 7);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1028, 7);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1029, 12);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1030, 1);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1031, 7);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1031, 1);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1032, 15);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1033, 12);
+INSERT INTO ZT_Allergen_Zutat (ZutatID, AllergenID) Values (1034, 9);
+
+
+/*-------------------------------------------------- ZT_Zutat_Lieferant  -----------------------------------------------------------*/
+
+INSERT INTO ZT_Zutat_Lieferant VALUES (1000, 101, 50);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1001, 101, 50);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1002, 101, 20);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1003, 101, 30);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1004, 101, 100);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1005, 101, 200);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1006, 101, 200);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1007, 101, 5);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1008, 101, 15);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1009, 101, 20);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1010, 101, 5);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1011, 101, 50);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1012, 102, 3);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1013, 103, 20);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1014, 103, 8);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1015, 103, 30);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1016, 101, 150);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1017, 101, 20);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1018, 101, 10);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1019, 102, 8);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1020, 101, 1000);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1021, 101, 200);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1022, 101, 10);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1023, 101, 20);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1024, 101, 40);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1025, 101, 70);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1026, 101, 120);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1027, 103, 30);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1028, 103, 40);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1029, 101, 15);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1030, 101, 50);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1031, 103, 50);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1032, 101, 60);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1033, 101, 30);
+INSERT INTO ZT_Zutat_Lieferant VALUES (1034, 101, 10);
+
+
+/*-------------------------------------------------- ZT_Bestellung_Rezept ----------------------------------------------------------*/
+
+INSERT INTO ZT_Bestellung_Rezept (BestellungID, RezeptID, Menge) VALUES (1, 5003, 1);
+INSERT INTO ZT_Bestellung_Rezept (BestellungID, RezeptID, Menge) VALUES (1, 5004, 1);
+INSERT INTO ZT_Bestellung_Rezept (BestellungID, RezeptID, Menge) VALUES (3, 5002, 2);
+INSERT INTO ZT_Bestellung_Rezept (BestellungID, RezeptID, Menge) VALUES (3, 5005, 2);
+INSERT INTO ZT_Bestellung_Rezept (BestellungID, RezeptID, Menge) VALUES (4, 5001, 1);
+INSERT INTO ZT_Bestellung_Rezept (BestellungID, RezeptID, Menge) VALUES (5, 5002, 1);
+INSERT INTO ZT_Bestellung_Rezept (BestellungID, RezeptID, Menge) VALUES (5, 5005, 1);
+INSERT INTO ZT_Bestellung_Rezept (BestellungID, RezeptID, Menge) VALUES (6, 5004, 1);
+INSERT INTO ZT_Bestellung_Rezept (BestellungID, RezeptID, Menge) VALUES (7, 5001, 2);
+INSERT INTO ZT_Bestellung_Rezept (BestellungID, RezeptID, Menge) VALUES (8, 5002, 1);
+INSERT INTO ZT_Bestellung_Rezept (BestellungID, RezeptID, Menge) VALUES (8, 5003, 1);
+INSERT INTO ZT_Bestellung_Rezept (BestellungID, RezeptID, Menge) VALUES (9, 5005, 2);
+INSERT INTO ZT_Bestellung_Rezept (BestellungID, RezeptID, Menge) VALUES (10, 5002, 1);
+
+
+/*-------------------------------------------------- ZT_Bestellung_Zutat ----------------------------------------------------------*/
+
+INSERT INTO ZT_Bestellung_Zutat (BestellungID, ZutatID, Menge) VALUES (1, 1008, 1);
+INSERT INTO ZT_Bestellung_Zutat (BestellungID, ZutatID, Menge) VALUES (1, 1009, 1);
+INSERT INTO ZT_Bestellung_Zutat (BestellungID, ZutatID, Menge) VALUES (2, 1001, 2);
+INSERT INTO ZT_Bestellung_Zutat (BestellungID, ZutatID, Menge) VALUES (2, 1011, 1);
+INSERT INTO ZT_Bestellung_Zutat (BestellungID, ZutatID, Menge) VALUES (2, 1014, 1);
+INSERT INTO ZT_Bestellung_Zutat (BestellungID, ZutatID, Menge) VALUES (4, 1010, 1);
+INSERT INTO ZT_Bestellung_Zutat (BestellungID, ZutatID, Menge) VALUES (4, 1017, 1);
+INSERT INTO ZT_Bestellung_Zutat (BestellungID, ZutatID, Menge) VALUES (4, 1023, 1);
+INSERT INTO ZT_Bestellung_Zutat (BestellungID, ZutatID, Menge) VALUES (5, 1026, 1);
+INSERT INTO ZT_Bestellung_Zutat (BestellungID, ZutatID, Menge) VALUES (5, 1024, 1);
+INSERT INTO ZT_Bestellung_Zutat (BestellungID, ZutatID, Menge) VALUES (8, 1019, 1);
+INSERT INTO ZT_Bestellung_Zutat (BestellungID, ZutatID, Menge) VALUES (9, 1029, 1);
+INSERT INTO ZT_Bestellung_Zutat (BestellungID, ZutatID, Menge) VALUES (9, 1030, 1);

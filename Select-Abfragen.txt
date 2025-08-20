@@ -1,0 +1,211 @@
+/*-------------------------------------- Pflichtabfragen -----------------------------------------------------------*/
+
+/*------------ Auswahl von Rezepten einer bestimmten Ernährungskategorie -------------------------------------------*/
+
+SELECT r.GERICHTNAME from ernaehrungskategorie ek
+JOIN zt_rezept_ernaehrungskategorie zt
+ON zt.KategorieID = ek.KategorieID
+JOIN rezept r 
+ON r.REZEPTID = zt.RezeptID
+WHERE Kategorie = 'Vegetarisch';
+
+
+/*-------------------- Auswahl bzw. Ausschluss von Rezepten auf Basis von Beschränkungen ----------------------------*/
+
+SELECT gerichtname FROM rezept r 
+WHERE r.rezeptid NOT IN (
+    SELECT r.rezeptid FROM rezept r
+    JOIN zt_rezept_zutat rz
+    ON rz.REZEPTID = r.REZEPTID
+    JOIN zutat z
+    on rz.ZUTATID = z.ZUTATID
+    JOIN zt_allergen_zutat az
+    ON z.ZUTATID = az.ZutatID
+    JOIN allergene a 
+    ON a.AllergenID = az.AllergenID
+    WHERE a.ALLERGENNAME = 'Eier'
+    GROUP BY gerichtname);
+
+
+/*------------- Auswahl aller Zutaten eines Rezeptes nach Rezeptname -------------------------------------------------*/
+
+SELECT Zutatname, Menge, Einheitname FROM rezept r
+Inner JOIN zt_rezept_zutat zt
+ON zt.REZEPTID = r.REZEPTID
+JOIN zutat z
+ON z.ZUTATID = zt.ZUTATID
+JOIN mengeneinheit m
+ON m.EinheitID = z.EinheitID
+WHERE Gerichtname = 'Apfelkuchen';
+
+
+/*-------------- Auswahl aller Rezepte einer bestimmten Ernährungskategorie ------------------------------------------*/
+
+SELECT r.GERICHTNAME from ernaehrungskategorie ek
+JOIN zt_rezept_ernaehrungskategorie zt
+ON zt.KategorieID = ek.KategorieID
+JOIN rezept r 
+ON r.REZEPTID = zt.RezeptID
+where Kategorie = 'Vegetarisch';
+
+
+/*------------- Auswahl aller Rezepte, die eine gewisse Zutat enthalten -----------------------------------------------*/
+
+SELECT r.GERICHTNAME FROM zutat z
+Inner JOIN zt_rezept_zutat zt
+ON z.ZUTATID = zt.ZUTATID
+JOIN rezept r
+ON zt.REZEPTID = r.REZEPTID
+WHERE z.ZUTATNAME = 'Butter';
+
+
+/*----------- Berechnung der durchschnittlichen Nährwerte aller Bestellungen eines Kunden -----------------------------*/
+
+SELECT kundeid, AVG(bestellung_kh) avg_kh_kunde FROM (
+SELECT kundeid, bestellungid, sum(kohlenhydrate) bestellung_kh FROM 
+(SELECT k.kundeid, b.bestellungid, SUM(zb.kohlenhydrate * bz.Menge) AS Kohlenhydrate
+FROM kunde k 
+JOIN bestellung b
+ON b.KundeID = k.KundeID
+JOIN zt_bestellung_zutat bz
+ON bz.BestellungID = b.BestellungID
+JOIN zutat zb
+ON zb.ZUTATID = bz.zutatid
+WHERE k.kundeid = 2001
+GROUP BY kundeid, bestellungid
+UNION ALL
+select k.kundeid, b.BestellungID, SUM(zr.kohlenhydrate * br.Menge) AS Kohlenhydrate
+FROM kunde k 
+JOIN bestellung b
+ON b.KundeID = k.KundeID
+JOIN zt_bestellung_rezept br
+ON br.BestellungID = b.BestellungID
+JOIN rezept r
+ON br.RezeptID = r.REZEPTID
+JOIN zt_rezept_zutat rz
+ON rz.REZEPTID = r.REZEPTID
+JOIN zutat zr
+ON zr.ZUTATID = rz.ZUTATID
+WHERE k.kundeid = 2001
+GROUP BY kundeid, bestellungid) a
+GROUP BY kundeid, bestellungid ) b
+GROUP BY kundeid;
+
+
+/*------------ Auswahl aller Zutaten, die bisher keinem Rezept zugeordnet sind ----------------------------------------*/ 
+SELECT Zutatname FROM Zutat z
+LEFT JOIN zt_rezept_zutat zt
+ON zt.ZUTATID = z.ZUTATID
+WHERE zt.ZUTATID IS NULL;
+
+
+/*---------------------------------------------------------------------------------------------------------------------*/
+/*----------------------------- Optionale Abfragen --------------------------------------------------------------------*/
+
+/*------------- Kunde beantragt Auskunft seiner Daten nach DSGVO ------------------------------------------------------*/
+
+SELECT Nachname, Vorname,Geburtsdatum, Strasse, Hausnr, PLZ, ort, Telefon, Email 
+FROM kunde WHERE Nachname = "Maurer" AND Vorname = "Belinda";
+
+
+/*----------------- Kunde verlangt die Löschung seiner Daten -----------------------------------------------------------*/ 
+/* Aufgrund von Fremdschlüssel-Verletzung kann man nicht nur den Kunden-Datensatz löschen, sondern muss auch
+die Bestellung löschen. */
+
+SELECT k.KundeID, b.BestellungID FROM Kunde k
+JOIN bestellung b
+ON k.KundeID = b.KundeID
+WHERE Vorname = 'Sigrid' AND Nachname = 'Leberer';
+
+DELETE FROM Bestellung  WHERE BestellungID = '3';
+DELETE FROM Kunde WHERE KundeID = 2003;
+
+
+/*------------ Auswahl aller Rezepte, die eine bestimmte Kalorienmenge nicht überschreiten -----------------------------*/
+
+SELECT * FROM (
+SELECT Gerichtname, SUM(Kalorien * Menge) km FROM rezept r
+Inner JOIN zt_rezept_zutat zt
+ON zt.REZEPTID = r.REZEPTID
+JOIN zutat z
+ON z.ZUTATID = zt.ZUTATID
+
+GROUP BY Gerichtname 
+)a
+WHERE km <= 40000;
+
+
+/*---------- Auswahl aller Rezepte, die weniger als fünf Zutaten enthalten ---------------------------------------------*/
+/*-------- Wir haben keine Gericht mit weniger als fünf Zutaten, ab <6 gibt es Ergebnisse ------------------------------*/
+
+SELECT Gerichtname FROM rezept r
+JOIN ( SELECT rezeptid, count(zutatID)sz FROM 
+zt_rezept_zutat 
+GROUP BY rezeptid) zt
+ON zt.REZEPTID = r.REZEPTID
+AND zt.sz < 5;
+
+
+
+/*--- Auswahl aller Rezepte, die weniger als fünf Zutaten enthalten und eine bestimmte Ernährungskategorie erfüllen ------*/
+/*--------- Wir haben keine Gericht mit weniger als fünf Zutaten ab <6 gibt es Ergebnisse --------------------------------*/
+
+SELECT Gerichtname FROM rezept r
+JOIN ( SELECT rezeptid, count(zutatID)sz FROM 
+zt_rezept_zutat 
+GROUP BY rezeptid) zt
+ON zt.REZEPTID = r.REZEPTID
+AND zt.sz < 5
+JOIN zt_rezept_ernaehrungskategorie ze
+ON ze.RezeptID = r.REZEPTID
+JOIN ernaehrungskategorie ek
+ON ek.KategorieID = ze.KategorieID
+WHERE Kategorie = 'low carb';
+
+
+
+/*-----------------------------------------------------------------------------------------------------------------------*/
+/*------------------------- Selbst ausgedachte Abfragen -----------------------------------------------------------------*/
+
+/*------------------- Auswahl aller Zutaten eines bestimmten Allergens --------------------------------------------------*/
+
+SELECT allergene.AllergenID, allergene.ALLERGENNAME, zutat.ZUTATNAME FROM allergene
+LEFT JOIN zt_allergen_zutat ON allergene.AllergenID = zt_allergen_zutat.AllergenID
+LEFT JOIN zutat ON zt_allergen_zutat.ZutatID = zutat.ZUTATID
+WHERE allergene.AllergenID=7;
+
+
+/*----------------- Summe aller Rechnungsbeträge im Monat Juli 2020 -----------------------------------------------------*/
+
+SELECT sum(rechnungsbetrag) FROM bestellung
+WHERE Bestelldatum BETWEEN '2020-07-01' AND '2020-07-31';
+
+
+/*---------------- von welchem Lieferanten beziehen wir die meisten Zutaten ---------------------------------------------*/
+SELECT lieferantenname, anz FROM 
+(SELECT l.lieferantid, l.lieferantenname, count(z.ZUTATNAME) anz FROM lieferant l
+JOIN zt_zutat_lieferant zt
+ON l.LIEFERANTID = zt.LieferantID
+JOIN zutat z
+ON z.ZUTATID = zt.ZutatID
+GROUP BY l.lieferantid, l.LIEFERANTENNAME
+ORDER BY 3 DESC ) a
+LIMIT 1;
+
+
+/*--------- von welchem Lieferanten beziehen wir die meisten Zutaten und welche Zutaten sind das? ------------------------*/
+WITH anz (lieferantid, lieferantenname, anz) AS (
+SELECT l.lieferantid, l.lieferantenname, count(z.ZUTATNAME) anz FROM lieferant l
+JOIN zt_zutat_lieferant zt
+ON l.LIEFERANTID = zt.LieferantID
+JOIN zutat z
+ON z.ZUTATID = zt.ZutatID
+GROUP BY l.lieferantid, l.LIEFERANTENNAME
+)
+SELECT anz.LIEFERANTENNAME, z.ZUTATNAME FROM anz
+JOIN (SELECT MAX(anz) anz FROM anz) a1
+ON a1.anz = anz.anz
+JOIN zt_zutat_lieferant zt
+ON anz.LIEFERANTID = zt.LieferantID
+JOIN zutat z
+ON z.ZUTATID = zt.ZutatID;
